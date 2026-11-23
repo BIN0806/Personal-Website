@@ -101,6 +101,41 @@ export const kernelSources = {
       ["Engineering log and setup findings", "docs/ENGINEERING_LOG.md", "b2a970f681da619b69b512c7e4dd1b7e0e05998d"],
     ],
   },
+  eight: {
+    sha: "c672e007ffdf227bade8bff998aca86545fd4b79",
+    date: "2026-10-26",
+    followUp: "d8b4aa68ef6ad1f31cfe36d187cf5f0200a66410",
+    files: [
+      ["CUDA control and recorded Linux evidence", "docs/CUDA_RMSNORM.md", "d8b4aa68ef6ad1f31cfe36d187cf5f0200a66410"],
+      ["Linux validation summary", "docs/validation/0008-linux-ci.json", "d8b4aa68ef6ad1f31cfe36d187cf5f0200a66410"],
+      ["Native launch implementation", "src/kernels/residual_rmsnorm.cu"],
+      ["CPU descriptor checks", "include/kvlab/rmsnorm_contract.hpp"],
+      ["Native checker and FP64 oracle", "tests/cuda/rmsnorm_cuda_check.cu"],
+    ],
+  },
+  nine: {
+    sha: "a72a702262f47b134766ea4207426164d87d67a1",
+    date: "2026-10-27",
+    followUp: "48ed5301e1a9344f6326b6169e936c24add184a0",
+    files: [
+      ["Session guide and completed Linux checks", "docs/CUDA_VALIDATION.md", "48ed5301e1a9344f6326b6169e936c24add184a0"],
+      ["Linux validation summary", "docs/validation/0009-linux-ci.json", "48ed5301e1a9344f6326b6169e936c24add184a0"],
+      ["Session runner", "scripts/check_rmsnorm_cuda.py"],
+      ["Shared subprocess handling", "scripts/gpu_preflight.py"],
+      ["Runner tests", "tests/python/test_cuda_validation.py"],
+    ],
+  },
+  ten: {
+    sha: "f4623d1cd31100dc7183d9cfc3f826ba3d28633c",
+    date: "2026-11-23",
+    followUp: "7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5",
+    files: [
+      ["Modal adapter", "infra/modal/native_check.py"],
+      ["Modal session guide and run notes", "docs/MODAL.md", "7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5"],
+      ["L4 evidence and digests", "docs/validation/0010-modal-l4.json", "7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5"],
+      ["Recorded checks", "docs/VALIDATION.md", "7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5"],
+    ],
+  },
 } as const satisfies Record<string, ChunkSource>;
 
 export function kernelFileUrl(source: ChunkSource, path: string, ref = source.sha) {

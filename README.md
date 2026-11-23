@@ -38,7 +38,7 @@ to America/Los_Angeles, rather than chat sidebar recency or file modification ti
 
 | Notebook | Last worked |
 | --- | --- |
-| LLM Kernel Inference | 2026-10-25 |
+| LLM Kernel Inference | 2026-11-23 |
 | SAAS / Resemble AI | 2026-10-21 |
 | LLM Inference | 2026-10-07 |
 | PCAP | 2026-10-04 |
@@ -57,6 +57,9 @@ The collection is in `projects/projects.tsx`. LLM Kernel Inference has its own
 | 5: Proving the sanitizer can see | `chunk-5-sanitizer-validation` | [a5041ec](https://github.com/BIN0806/GPU-Inference/commit/a5041ece6e01c559161c354474239bad22ab4928) | [7e82018](https://github.com/BIN0806/GPU-Inference/commit/7e820180a242b39a2a2082f6a28a395d207fef7d) |
 | 6: Growing request tables with suffix rollback | `chunk-6-request-storage-reuse` | [d0ad3a8](https://github.com/BIN0806/GPU-Inference/commit/d0ad3a8b459fa52ce1cfa16964a7b783b485eafb) | [05611b7](https://github.com/BIN0806/GPU-Inference/commit/05611b773b065973115096b9d8d50542fb043b8d) |
 | 7: Defining residual RMSNorm before fusion | `chunk-7-rmsnorm-contract` | [e76e02b](https://github.com/BIN0806/GPU-Inference/commit/e76e02b602eacfca184e1a9dff0fb7c9a25d8061) | [b2a970f](https://github.com/BIN0806/GPU-Inference/commit/b2a970f681da619b69b512c7e4dd1b7e0e05998d) |
+| 8: Building the unfused CUDA baseline | `chunk-8-unfused-cuda` | [c672e00](https://github.com/BIN0806/GPU-Inference/commit/c672e007ffdf227bade8bff998aca86545fd4b79) | [d8b4aa6](https://github.com/BIN0806/GPU-Inference/commit/d8b4aa68ef6ad1f31cfe36d187cf5f0200a66410) |
+| 9: Making native CUDA validation reproducible | `chunk-9-native-validation` | [a72a702](https://github.com/BIN0806/GPU-Inference/commit/a72a702262f47b134766ea4207426164d87d67a1) | [48ed530](https://github.com/BIN0806/GPU-Inference/commit/48ed5301e1a9344f6326b6169e936c24add184a0) |
+| 10: The first native CUDA pass on an L4 | `chunk-10-first-l4-validation` | [f4623d1](https://github.com/BIN0806/GPU-Inference/commit/f4623d1cd31100dc7183d9cfc3f826ba3d28633c) | [7dbcfa2](https://github.com/BIN0806/GPU-Inference/commit/7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5) |
 
 The posts follow public commit changes, design decisions, experiment reports,
 and recorded validation. Each exposes its implementation link near the opening
@@ -67,11 +70,10 @@ these revisions and dates. The first three commit IDs were updated after source
 history cleanup; they link public engineering records instead of ignored local
 blog drafts and raw artifacts. Their code/test/build inputs are unchanged.
 
-Dates use America/Los_Angeles: chunks 1–3 are October 23, chunk 4 is October 24,
-and chunks 5–7 are October 25. The updates array lists 7 through 1 to break
-same-date ties in chunk order. CPU performance, CPU correctness, prepared GPU
-probes, and actual device execution remain distinct. Linux ASan passes are
-documented from chunk 5 onward; the local Mac startup problem stays unresolved.
+Dates use the implementation commit's calendar date in America/Los_Angeles.
+The updates array keeps later chunks first when dates tie. Chunks 8 and 9
+document Linux compile and host checks. Chunk 10 records the first device
+correctness and Compute Sanitizer results, on one NVIDIA L4.
 
 For each future completed chunk, read its commit and pinned evidence, add a new
 content component and source record, then add a separate entry to this notebook's
