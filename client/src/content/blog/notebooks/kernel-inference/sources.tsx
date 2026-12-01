@@ -136,6 +136,43 @@ export const kernelSources = {
       ["Recorded checks", "docs/VALIDATION.md", "7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5"],
     ],
   },
+  eleven: {
+    sha: "10150b107d84fe1c2adc70eb57c0b1d544bc0922",
+    date: "2026-11-26",
+    followUp: "33642edb9a2fc6433e3cdec4bbbf80ce744fcb79",
+    files: [
+      ["Fused row design and precise rounding witness", "docs/decisions/0011-fused-row.md"],
+      ["Fused and control kernels", "src/kernels/residual_rmsnorm.cu"],
+      ["Nine-shape L4 report and reproduction", "docs/experiments/0004-l4-fused-rmsnorm.md", "33642edb9a2fc6433e3cdec4bbbf80ce744fcb79"],
+      ["All 216 paired timing observations", "docs/experiments/data/0004/timings.jsonl", "33642edb9a2fc6433e3cdec4bbbf80ce744fcb79"],
+      ["L4 correctness and sanitizer evidence", "docs/validation/0011-modal-l4.json", "33642edb9a2fc6433e3cdec4bbbf80ce744fcb79"],
+    ],
+  },
+  twelve: {
+    sha: "fc12040b258214ec16061a7abacb15e19501d959",
+    date: "2026-11-28",
+    followUp: "0ce5feb464a81235d4dc0b3becae62d30147240f",
+    files: [
+      ["Storage contract, validation and reproduction", "docs/KV_CACHE.md", "0ce5feb464a81235d4dc0b3becae62d30147240f"],
+      ["Serialized cache design", "docs/decisions/0012-serialized-kv-storage.md"],
+      ["GPU storage and publication implementation", "src/runtime/gpu_kv_cache.cu"],
+      ["Physical arena and lifecycle checks", "tests/cuda/kv_cache_cuda_check.cu"],
+      ["Linux compiler and host evidence", "docs/validation/0012-linux-ci.json", "0ce5feb464a81235d4dc0b3becae62d30147240f"],
+    ],
+  },
+  thirteen: {
+    sha: "da4290b947c6fced58afcbadd2166b7840f7f365",
+    date: "2026-11-29",
+    followUp: "82aa7d5e8eb3a488c0bcd45c54da757270ef1a0e",
+    files: [
+      ["Attention contract, validation and reproduction", "docs/ATTENTION.md", "82aa7d5e8eb3a488c0bcd45c54da757270ef1a0e"],
+      ["Independent FP64 oracle", "src/reference/attention_reference.cpp"],
+      ["Contiguous and paged CUDA stages", "src/kernels/attention_reference.cu"],
+      ["Corrected native checker and shape matrix", "tests/cuda/attention_cuda_check.cu", "a1d4f56d917ba4563b2dd9e52b06b1ad9638d6ec"],
+      ["Engineering log and CUDA compiler diagnosis", "docs/ENGINEERING_LOG.md", "82aa7d5e8eb3a488c0bcd45c54da757270ef1a0e"],
+      ["Corrected Linux compiler and host evidence", "docs/validation/0013-linux-ci.json", "82aa7d5e8eb3a488c0bcd45c54da757270ef1a0e"],
+    ],
+  },
 } as const satisfies Record<string, ChunkSource>;
 
 export function kernelFileUrl(source: ChunkSource, path: string, ref = source.sha) {

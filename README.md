@@ -38,7 +38,7 @@ to America/Los_Angeles, rather than chat sidebar recency or file modification ti
 
 | Notebook | Last worked |
 | --- | --- |
-| LLM Kernel Inference | 2026-11-23 |
+| LLM Kernel Inference | 2026-11-29 |
 | SAAS / Resemble AI | 2026-10-21 |
 | LLM Inference | 2026-10-07 |
 | PCAP | 2026-10-04 |
@@ -60,6 +60,9 @@ The collection is in `projects/projects.tsx`. LLM Kernel Inference has its own
 | 8: Building the unfused CUDA baseline | `chunk-8-unfused-cuda` | [c672e00](https://github.com/BIN0806/GPU-Inference/commit/c672e007ffdf227bade8bff998aca86545fd4b79) | [d8b4aa6](https://github.com/BIN0806/GPU-Inference/commit/d8b4aa68ef6ad1f31cfe36d187cf5f0200a66410) |
 | 9: Making native CUDA validation reproducible | `chunk-9-native-validation` | [a72a702](https://github.com/BIN0806/GPU-Inference/commit/a72a702262f47b134766ea4207426164d87d67a1) | [48ed530](https://github.com/BIN0806/GPU-Inference/commit/48ed5301e1a9344f6326b6169e936c24add184a0) |
 | 10: The first native CUDA pass on an L4 | `chunk-10-first-l4-validation` | [f4623d1](https://github.com/BIN0806/GPU-Inference/commit/f4623d1cd31100dc7183d9cfc3f826ba3d28633c) | [7dbcfa2](https://github.com/BIN0806/GPU-Inference/commit/7dbcfa29dcd8ebf70ac8488df6f964bd1a9c18d5) |
+| 11: Fusing residual addition and RMSNorm | `chunk-11-fused-rmsnorm` | [10150b1](https://github.com/BIN0806/GPU-Inference/commit/10150b107d84fe1c2adc70eb57c0b1d544bc0922) | [33642ed](https://github.com/BIN0806/GPU-Inference/commit/33642edb9a2fc6433e3cdec4bbbf80ce744fcb79) |
+| 12: Giving page IDs GPU storage | `chunk-12-gpu-kv-cache` | [fc12040](https://github.com/BIN0806/GPU-Inference/commit/fc12040b258214ec16061a7abacb15e19501d959) | [0ce5feb](https://github.com/BIN0806/GPU-Inference/commit/0ce5feb464a81235d4dc0b3becae62d30147240f) |
+| 13: Checking paged attention before fusion | `chunk-13-paged-decode-reference` | [da4290b](https://github.com/BIN0806/GPU-Inference/commit/da4290b947c6fced58afcbadd2166b7840f7f365) | [82aa7d5](https://github.com/BIN0806/GPU-Inference/commit/82aa7d5e8eb3a488c0bcd45c54da757270ef1a0e) |
 
 The posts follow public commit changes, design decisions, experiment reports,
 and recorded validation. Each exposes its implementation link near the opening
@@ -74,6 +77,9 @@ Dates use the implementation commit's calendar date in America/Los_Angeles.
 The updates array keeps later chunks first when dates tie. Chunks 8 and 9
 document Linux compile and host checks. Chunk 10 records the first device
 correctness and Compute Sanitizer results, on one NVIDIA L4.
+Chunk 11 compares fused and unfused RMSNorm on the L4. Chunks 12 and 13 cover
+serialized GPU KV storage and direct paged decode, with compiler and host
+evidence recorded and device checks pending.
 
 For each future completed chunk, read its commit and pinned evidence, add a new
 content component and source record, then add a separate entry to this notebook's

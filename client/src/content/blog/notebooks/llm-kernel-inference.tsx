@@ -9,6 +9,9 @@ import chunkSeven from "./kernel-inference/chunk-seven";
 import chunkEight from "./kernel-inference/chunk-eight";
 import chunkNine from "./kernel-inference/chunk-nine";
 import chunkTen from "./kernel-inference/chunk-ten";
+import chunkEleven from "./kernel-inference/chunk-eleven";
+import chunkTwelve from "./kernel-inference/chunk-twelve";
+import chunkThirteen from "./kernel-inference/chunk-thirteen";
 import { ChunkSources, CommitSource, kernelSources } from "./kernel-inference/sources";
 
 // Adapted from this project's authored Chunk 01 post and its validation record:
@@ -164,10 +167,10 @@ const chunkOne: BlogUpdate = {
 const llmKernelInference: BlogSetup = {
   slug: "llm-kernel-inference",
   title: "LLM Kernel Inference",
-  description: "Building inference components from CPU page ownership and workload measurements through an unfused CUDA RMSNorm baseline validated on an NVIDIA L4.",
-  categories: ["Allocator foundations", "Shared ownership", "Request transactions", "CPU measurement", "Validation & tooling", "Numerical contracts", "Native CUDA"],
+  description: "Building inference components from CPU page ownership through L4 RMSNorm experiments, serialized GPU KV storage, and a paged attention reference.",
+  categories: ["Allocator foundations", "Shared ownership", "Request transactions", "CPU measurement", "Validation & tooling", "Numerical contracts", "Native CUDA", "KV cache & attention"],
   // Keep later chunks first when commit calendar dates tie; date sorting is stable.
-  updates: [chunkTen, chunkNine, chunkEight, chunkSeven, chunkSix, chunkFive, chunkFour, chunkThree, chunkTwo, chunkOne],
+  updates: [chunkThirteen, chunkTwelve, chunkEleven, chunkTen, chunkNine, chunkEight, chunkSeven, chunkSix, chunkFive, chunkFour, chunkThree, chunkTwo, chunkOne],
 };
 
 export default llmKernelInference;
